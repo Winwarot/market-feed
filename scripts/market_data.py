@@ -74,6 +74,17 @@ FRED_FALLBACK = {
     "THB=X": "DEXTHUS",
 }
 
+# ตัวสำรองชั้นที่ 2 จาก Stooq (CSV รายวัน ไม่ต้องใช้ key) สำหรับตัวที่ FRED ไม่มี
+STOOQ_FALLBACK = {
+    "^SOX": "^sox", "^KS11": "^kospi", "GC=F": "gc.f", "DX-Y.NYB": "dx.f",
+    "NVDA": "nvda.us", "AAPL": "aapl.us", "MSFT": "msft.us", "GOOGL": "googl.us", "AMZN": "amzn.us",
+    "META": "meta.us", "AVGO": "avgo.us", "TSLA": "tsla.us", "TSM": "tsm.us",
+    "XLK": "xlk.us", "XLC": "xlc.us", "XLY": "xly.us", "XLP": "xlp.us", "XLF": "xlf.us", "XLV": "xlv.us",
+    "XLE": "xle.us", "XLI": "xli.us", "XLB": "xlb.us", "XLU": "xlu.us", "XLRE": "xlre.us",
+    "^RUT": "^rut", "BTC-USD": "btcusd", "CL=F": "cl.f", "THB=X": "usdthb",
+    "^GSPC": "^spx", "^IXIC": "^ndq", "^DJI": "^dji", "^N225": "^nkx",
+}
+
 
 class YahooBlocked(RuntimeError):
     """Yahoo ตอบ 429 (ขอถี่เกิน) — หยุดเรียก Yahoo ทั้งรอบ ไม่ยิงซ้ำ"""
@@ -175,6 +186,31 @@ def fred_series(series_id, days=400):
     raise RuntimeError(" / ".join(errs))
 
 
+def stooq_series(code, days=400):
+    """ราคาปิดรายวันจาก Stooq: คืน list ของ (วันที่ str, ราคาปิด float) แบบเดียวกับ fred_series"""
+    d1 = (datetime.now(BKK) - timedelta(days=days)).strftime("%Y%m%d")
+    url = "https://stooq.com/q/d/l/?s=%s&i=d&d1=%s" % (urllib.parse.quote(code, safe=""), d1)
+    text = fetch(url, timeout=20)
+    return parse_stooq(text)
+
+
+def parse_stooq(text):
+    rows = list(csv.reader(io.StringIO(text)))
+    if not rows or [c.strip().lower() for c in rows[0][:5]] != ["date", "open", "high", "low", "close"]:
+        raise RuntimeError("Stooq ไม่ได้ส่ง CSV: %s" % (text[:60].replace("\n", " ")))
+    out = []
+    for row in rows[1:]:
+        if len(row) < 5:
+            continue
+        try:
+            out.append((row[0].strip(), float(row[4])))
+        except ValueError:
+            continue
+    if len(out) < 2:
+        raise RuntimeError("Stooq ข้อมูลไม่พอ")
+    return out
+
+
 def parse_fred(text):
     """คืน list ของ (วันที่ str, ค่า float) ข้ามค่าที่หายไป ('.' หรือว่าง)"""
     rows = list(csv.reader(io.StringIO(text)))
@@ -238,7 +274,7 @@ def summarize(closes, ts_ms, meta):
     }
 
 
-def summarize_fred(series):
+def summarize_fred(series, src="FRED"):
     """เหมือน summarize แต่ใช้ข้อมูลรายวันจาก FRED (list ของ (วันที่, ค่า))"""
     if len(series) < 2:
         raise RuntimeError("not enough data")
@@ -254,7 +290,7 @@ def summarize_fred(series):
         "high_52w": high,
         "z20": zscore(vals),
         "asof": series[-1][0] + " (ปิด)",
-        "src": "FRED",
+        "src": src,
     }
 
 
@@ -353,6 +389,18 @@ def build(out_dir=None, only_json=False):
                 return
             except Exception as e2:
                 err = "%s / FRED %s: %s" % (err or "Yahoo ข้าม", fid, e2)
+        sid = STOOQ_FALLBACK.get(symbol)
+        if sid and not state.get("stooq_down"):
+            try:
+                result["prices"][symbol] = summarize_fred(stooq_series(sid), src="Stooq")
+                return
+            except Exception as e3:
+                if "ไม่ได้ส่ง CSV" in str(e3) or "403" in str(e3) or "429" in str(e3):
+                    state["stooq_down"] = True  # โดนบล็อกทั้งเว็บ ไม่ต้องลองตัวอื่นต่อ
+                err = "%s / Stooq %s: %s" % (err or "Yahoo ข้าม", sid, str(e3)[:80])
+                result["prices"][symbol] = None
+                result["errors"].append("%s: %s" % (symbol, str(err)[:200]))
+                return
         result["prices"][symbol] = None
         if state["yahoo_blocked"] and (err is None or isinstance(err, YahooBlocked)):
             state.setdefault("missing", []).append(symbol)
@@ -464,10 +512,10 @@ def render_md(result, yahoo_blocked):
     sec = result["sectors_ranked"]
     L = []
     L.append("# ข้อมูลตลาด ณ %s (เวลาไทย)" % result["generated_at"])
-    L.append("ที่มา: Yahoo Finance (ราคา) · FRED (ดอกเบี้ย/spread/Sahm และราคาสำรอง) · คำนวณด้วย market_data.py บน GitHub Actions")
+    L.append("ที่มา: Yahoo Finance (ราคา) · FRED (ดอกเบี้ย/spread/Sahm และราคาสำรอง) · Stooq (ราคาสำรองชั้น 2) · คำนวณด้วย market_data.py บน GitHub Actions")
     L.append("z (20 วัน) = ผลตอบแทนวันล่าสุด ÷ ความผันผวนรายวันย้อนหลัง 20 วัน · ⚡ = |z| ≥ %.0f (ขยับผิดปกติ)" % Z_ALERT)
     if yahoo_blocked:
-        L.append("⚠️ รอบนี้ Yahoo จำกัดการดึง (429) — ตัวเลขที่มีมาจาก FRED ซึ่งช้ากว่า ~1 วันทำการ ดูคอลัมน์ \"ข้อมูล ณ\"")
+        L.append("⚠️ รอบนี้ Yahoo จำกัดการดึง (429) — ตัวเลขที่มีมาจาก FRED/Stooq ซึ่งอาจช้ากว่า ~1 วันทำการ ดูคอลัมน์ \"ข้อมูล ณ\"")
     L.append("")
 
     L.append("## ขยับผิดปกติวันนี้ (|z| ≥ %.0f)" % Z_ALERT)
