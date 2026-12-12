@@ -1,0 +1,51 @@
+name: daily market feed
+
+# เวลา cron เป็น UTC · 22:40 UTC = 05:40 น. ไทย (ก่อนทีมใน Duet เริ่ม 06:30)
+# จ.–ศ. ตาม UTC = อ.–ส. ตามเวลาไทย · ส. UTC = เช้าวันอาทิตย์ไทย (ก่อนสรุปรายสัปดาห์ 09:00)
+# รอบ 23:10 UTC เป็นรอบสำรอง เผื่อรอบแรกช้าหรือ FRED ยังไม่อัปเดต
+on:
+  schedule:
+    - cron: "40 22 * * 1-6"
+    - cron: "10 23 * * 1-5"
+  workflow_dispatch: {}
+
+permissions:
+  contents: write
+
+concurrency:
+  group: market-feed
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Test (offline)
+        run: python3 -m unittest discover -s tests
+
+      - name: Market data
+        run: |
+          python3 scripts/market_data.py --out data > /dev/null \
+            || echo "::warning::market_data.py ดึงราคาไม่ได้เลย — ดู data/latest.md ส่วน 'ดึงไม่ได้'"
+
+      - name: Headlines
+        run: |
+          # วันอังคารตามเวลาไทย ย้อน 72 ชม. ให้ครอบคลุมสุดสัปดาห์
+          if [ "$(TZ=Asia/Bangkok date +%u)" = "2" ]; then HOURS=72; else HOURS=24; fi
+          python3 scripts/news_feed.py --hours "$HOURS" > data/news.md \
+            || echo "::warning::news_feed.py ไม่ได้หัวข่าว"
+
+      - name: Commit
+        run: |
+          git config user.name "market-feed bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data
+          if git diff --cached --quiet; then
+            echo "ไม่มีอะไรเปลี่ยน"
+          else
+            git commit -m "data: $(TZ=Asia/Bangkok date '+%Y-%m-%d %H:%M') ICT"
+            git push
+          fi
