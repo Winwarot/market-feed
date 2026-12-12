@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-12 20:00",
+ "generated_at": "2026-12-12 20:03",
  "tz": "Asia/Bangkok",
  "prices": {
   "^GSPC": {
@@ -139,7 +139,8 @@
  },
  "errors": [
   "Yahoo ตอบ 429 (ขอถี่เกิน) — หยุดเรียก Yahoo รอบนี้ ใช้ FRED แทนเท่าที่มี",
-  "ไม่มีตัวสำรองใน FRED (26 ตัว): ^SOX, ^RUT, ^SET.BK, ^KS11, GC=F, DX-Y.NYB, NVDA, AAPL, MSFT, GOOGL, AMZN, META, AVGO, TSLA, TSM, XLK, XLC, XLY, XLP, XLF, XLV, XLE, XLI, XLB, XLU, XLRE"
+  "^SOX: Yahoo ข้าม / Stooq ^sox: Stooq ไม่ได้ส่ง CSV: <!DOCTYPE html><html><head><meta charset=\"utf-8\"><meta name",
+  "ไม่มีตัวสำรองใน FRED (25 ตัว): ^RUT, ^SET.BK, ^KS11, GC=F, DX-Y.NYB, NVDA, AAPL, MSFT, GOOGL, AMZN, META, AVGO, TSLA, TSM, XLK, XLC, XLY, XLP, XLF, XLV, XLE, XLI, XLB, XLU, XLRE"
  ],
  "yahoo_blocked": true,
  "risk": {

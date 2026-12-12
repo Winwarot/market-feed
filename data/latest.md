@@ -1,7 +1,7 @@
-# ข้อมูลตลาด ณ 2026-12-12 20:00 (เวลาไทย)
-ที่มา: Yahoo Finance (ราคา) · FRED (ดอกเบี้ย/spread/Sahm และราคาสำรอง) · คำนวณด้วย market_data.py บน GitHub Actions
+# ข้อมูลตลาด ณ 2026-12-12 20:03 (เวลาไทย)
+ที่มา: Yahoo Finance (ราคา) · FRED (ดอกเบี้ย/spread/Sahm และราคาสำรอง) · Stooq (ราคาสำรองชั้น 2) · คำนวณด้วย market_data.py บน GitHub Actions
 z (20 วัน) = ผลตอบแทนวันล่าสุด ÷ ความผันผวนรายวันย้อนหลัง 20 วัน · ⚡ = |z| ≥ 2 (ขยับผิดปกติ)
-⚠️ รอบนี้ Yahoo จำกัดการดึง (429) — ตัวเลขที่มีมาจาก FRED ซึ่งช้ากว่า ~1 วันทำการ ดูคอลัมน์ "ข้อมูล ณ"
+⚠️ รอบนี้ Yahoo จำกัดการดึง (429) — ตัวเลขที่มีมาจาก FRED/Stooq ซึ่งอาจช้ากว่า ~1 วันทำการ ดูคอลัมน์ "ข้อมูล ณ"
 
 ## ขยับผิดปกติวันนี้ (|z| ≥ 2)
 - ไม่มี
@@ -55,6 +55,7 @@ z (20 วัน) = ผลตอบแทนวันล่าสุด ÷ คว
 | High-yield credit spread | 3.76% (ณ 2026-12-10) | 🟢 | 🟡 ≥4% · 🔴 ≥5% |
 | Sahm Rule (รายเดือน) | -0.03 (ณ 2026-11-01) | 🟢 | 🟡 ≥0.3 · 🔴 ≥0.5 (= เริ่มถดถอย) |
 
-## ดึงไม่ได้ (2 รายการ)
+## ดึงไม่ได้ (3 รายการ)
 - Yahoo ตอบ 429 (ขอถี่เกิน) — หยุดเรียก Yahoo รอบนี้ ใช้ FRED แทนเท่าที่มี
-- ไม่มีตัวสำรองใน FRED (26 ตัว): ^SOX, ^RUT, ^SET.BK, ^KS11, GC=F, DX-Y.NYB, NVDA, AAPL, MSFT, GOOGL, AMZN, META, AVGO, TSLA, TSM, XLK, XLC, XLY, XLP, XLF, XLV, XLE, XLI, XLB, XLU, XLRE
+- ^SOX: Yahoo ข้าม / Stooq ^sox: Stooq ไม่ได้ส่ง CSV: <!DOCTYPE html><html><head><meta charset="utf-8"><meta name
+- ไม่มีตัวสำรองใน FRED (25 ตัว): ^RUT, ^SET.BK, ^KS11, GC=F, DX-Y.NYB, NVDA, AAPL, MSFT, GOOGL, AMZN, META, AVGO, TSLA, TSM, XLK, XLC, XLY, XLP, XLF, XLV, XLE, XLI, XLB, XLU, XLRE
