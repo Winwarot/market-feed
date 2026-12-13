@@ -1,0 +1,193 @@
+{
+ "generated_at": "2026-12-13 16:45",
+ "tz": "Asia/Bangkok",
+ "prices": {
+  "^GSPC": {
+   "last": 7066.17,
+   "chg_pct": 0.27814951103870555,
+   "wk_pct": -3.164283746764107,
+   "from_high_pct": -9.62740426119687,
+   "high_52w": 7818.93,
+   "z20": 0.15906548873123982,
+   "asof": "2026-12-11 (ปิด)",
+   "src": "FRED"
+  },
+  "^IXIC": {
+   "last": 23587.96,
+   "chg_pct": 1.0868959653454802,
+   "wk_pct": -2.475815300755202,
+   "from_high_pct": -14.536036194347158,
+   "high_52w": 27599.89,
+   "z20": 0.45191168531795867,
+   "asof": "2026-12-11 (ปิด)",
+   "src": "FRED"
+  },
+  "^DJI": {
+   "last": 48993.88,
+   "chg_pct": -0.3147801391657379,
+   "wk_pct": -3.4808559914059733,
+   "from_high_pct": -9.853407010085913,
+   "high_52w": 54349.12,
+   "z20": -0.22984255428363082,
+   "asof": "2026-12-11 (ปิด)",
+   "src": "FRED"
+  },
+  "^SOX": null,
+  "^RUT": null,
+  "^SET.BK": null,
+  "^N225": {
+   "last": 57564.61,
+   "chg_pct": -3.7607056804723427,
+   "wk_pct": -3.9705241811915815,
+   "from_high_pct": -20.453887815799444,
+   "high_52w": 72366.34,
+   "z20": -1.8462565766472605,
+   "asof": "2026-12-11 (ปิด)",
+   "src": "FRED"
+  },
+  "^KS11": null,
+  "BTC-USD": {
+   "last": 47710.83,
+   "chg_pct": 0.21917179779480378,
+   "wk_pct": 0.9035052730734128,
+   "from_high_pct": -44.79426240585913,
+   "high_52w": 86423.68,
+   "z20": 0.035758669704620695,
+   "asof": "2026-12-12 (ปิด)",
+   "src": "FRED"
+  },
+  "GC=F": null,
+  "CL=F": {
+   "last": 84.21,
+   "chg_pct": 0.7537688442210921,
+   "wk_pct": -2.894372693726943,
+   "from_high_pct": -26.50549834176995,
+   "high_52w": 114.58,
+   "z20": 0.280673656840655,
+   "asof": "2026-12-08 (ปิด)",
+   "src": "FRED"
+  },
+  "DX-Y.NYB": null,
+  "THB=X": {
+   "last": 33.96,
+   "chg_pct": 0.35460992907800915,
+   "wk_pct": 0.1179245283018826,
+   "from_high_pct": -0.3813435024934031,
+   "high_52w": 34.09,
+   "z20": 0.9026777798945399,
+   "asof": "2026-12-04 (ปิด)",
+   "src": "FRED"
+  },
+  "^TNX": {
+   "last": 4.93,
+   "chg_pct": 0.20325203252031798,
+   "wk_pct": -2.952755905511817,
+   "from_high_pct": -7.156308851224102,
+   "high_52w": 5.31,
+   "z20": 0.1501548863689889,
+   "asof": "2026-12-10 (ปิด)",
+   "src": "FRED"
+  },
+  "^VIX": {
+   "last": 26.23,
+   "chg_pct": 26.531596719729865,
+   "wk_pct": 42.091007583965336,
+   "from_high_pct": -26.91557536918362,
+   "high_52w": 35.89,
+   "z20": 1.8775088788589998,
+   "asof": "2026-12-10 (ปิด)",
+   "src": "FRED"
+  },
+  "NVDA": null,
+  "AAPL": null,
+  "MSFT": null,
+  "GOOGL": null,
+  "AMZN": null,
+  "META": null,
+  "AVGO": null,
+  "TSLA": null,
+  "TSM": null,
+  "XLK": null,
+  "XLC": null,
+  "XLY": null,
+  "XLP": null,
+  "XLF": null,
+  "XLV": null,
+  "XLE": null,
+  "XLI": null,
+  "XLB": null,
+  "XLU": null,
+  "XLRE": null
+ },
+ "fred": {
+  "T10Y2Y": {
+   "date": "2026-12-11",
+   "value": 0.14
+  },
+  "BAMLH0A0HYM2": {
+   "date": "2026-12-10",
+   "value": 3.76
+  },
+  "SAHMREALTIME": {
+   "date": "2026-11-01",
+   "value": -0.03
+  },
+  "DGS2": {
+   "date": "2026-12-10",
+   "value": 4.78
+  }
+ },
+ "errors": [
+  "Yahoo ตอบ 429 (ขอถี่เกิน) — หยุดเรียก Yahoo รอบนี้ ใช้ FRED แทนเท่าที่มี",
+  "^SOX: Yahoo ข้าม / Stooq ^sox: Stooq ไม่ได้ส่ง CSV: <!DOCTYPE html><html><head><meta charset=\"utf-8\"><meta name",
+  "ไม่มีตัวสำรองใน FRED (25 ตัว): ^RUT, ^SET.BK, ^KS11, GC=F, DX-Y.NYB, NVDA, AAPL, MSFT, GOOGL, AMZN, META, AVGO, TSLA, TSM, XLK, XLC, XLY, XLP, XLF, XLV, XLE, XLI, XLB, XLU, XLRE"
+ ],
+ "yahoo_blocked": true,
+ "risk": {
+  "overall": "🟡 ระวัง",
+  "signals": [
+   {
+    "name": "VIX",
+    "value": 26.23,
+    "fmt": "%.1f",
+    "light": "🟡",
+    "rule": "🟡 >25 · 🔴 >35"
+   },
+   {
+    "name": "Nasdaq ห่างจากจุดสูงสุด 52 สัปดาห์",
+    "value": -14.536036194347158,
+    "fmt": "%.1f%%",
+    "light": "🟡",
+    "rule": "🟡 ≤−10% · 🔴 ≤−20%"
+   },
+   {
+    "name": "ส่วนต่าง 10Y−2Y",
+    "value": 0.14,
+    "fmt": "%+.2f pp",
+    "light": "🟢",
+    "rule": "ปกติ",
+    "asof": "2026-12-11"
+   },
+   {
+    "name": "High-yield credit spread",
+    "value": 3.76,
+    "fmt": "%.2f%%",
+    "light": "🟢",
+    "rule": "🟡 ≥4% · 🔴 ≥5%",
+    "asof": "2026-12-10"
+   },
+   {
+    "name": "Sahm Rule (รายเดือน)",
+    "value": -0.03,
+    "fmt": "%.2f",
+    "light": "🟢",
+    "rule": "🟡 ≥0.3 · 🔴 ≥0.5 (= เริ่มถดถอย)",
+    "asof": "2026-11-01"
+   }
+  ],
+  "changed": [],
+  "prev_date": "2026-12-12 20:03"
+ },
+ "sectors_ranked": [],
+ "unusual_moves": []
+}
