@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-19 08:39",
+ "generated_at": "2026-12-20 08:24",
  "tz": "Asia/Bangkok",
  "prices": {
   "^GSPC": null,
@@ -103,34 +103,8 @@
     "asof": null
    }
   ],
-  "changed": [
-   {
-    "name": "VIX",
-    "from": "🟢",
-    "to": "⚪"
-   },
-   {
-    "name": "Nasdaq ห่างจากจุดสูงสุด 52 สัปดาห์",
-    "from": "🟡",
-    "to": "⚪"
-   },
-   {
-    "name": "ส่วนต่าง 10Y−2Y",
-    "from": "🟢",
-    "to": "⚪"
-   },
-   {
-    "name": "High-yield credit spread",
-    "from": "🟢",
-    "to": "⚪"
-   },
-   {
-    "name": "Sahm Rule (รายเดือน)",
-    "from": "🟢",
-    "to": "⚪"
-   }
-  ],
-  "prev_date": "2026-12-18 09:10"
+  "changed": [],
+  "prev_date": "2026-12-19 08:39"
  },
  "sectors_ranked": [],
  "unusual_moves": []

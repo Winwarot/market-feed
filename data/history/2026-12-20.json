@@ -1,0 +1,111 @@
+{
+ "generated_at": "2026-12-20 08:24",
+ "tz": "Asia/Bangkok",
+ "prices": {
+  "^GSPC": null,
+  "^IXIC": null,
+  "^DJI": null,
+  "^SOX": null,
+  "^RUT": null,
+  "^SET.BK": null,
+  "^N225": null,
+  "^KS11": null,
+  "BTC-USD": null,
+  "GC=F": null,
+  "CL=F": null,
+  "DX-Y.NYB": null,
+  "THB=X": null,
+  "^TNX": null,
+  "^VIX": null,
+  "NVDA": null,
+  "AAPL": null,
+  "MSFT": null,
+  "GOOGL": null,
+  "AMZN": null,
+  "META": null,
+  "AVGO": null,
+  "TSLA": null,
+  "TSM": null,
+  "XLK": null,
+  "XLC": null,
+  "XLY": null,
+  "XLP": null,
+  "XLF": null,
+  "XLV": null,
+  "XLE": null,
+  "XLI": null,
+  "XLB": null,
+  "XLU": null,
+  "XLRE": null
+ },
+ "fred": {
+  "T10Y2Y": null,
+  "BAMLH0A0HYM2": null,
+  "SAHMREALTIME": null,
+  "DGS2": null
+ },
+ "errors": [
+  "Yahoo ตอบ 429 (ขอถี่เกิน) — หยุดเรียก Yahoo รอบนี้ ใช้ FRED แทนเท่าที่มี",
+  "^GSPC: HTTP 429 Too Many Requests / FRED SP500: curl: (22) The requested URL returned error: 403 / curl: (22) The requested URL returned error: 403 / HTTP Error 403: Forbidden / Stooq ^spx: Stooq ไม่ได้ส่ง C",
+  "^IXIC: Yahoo ข้าม / FRED NASDAQCOM: curl: (22) The requested URL returned error: 403 / curl: (22) The requested URL returned error: 403 / HTTP Error 403: Forbidden",
+  "^DJI: Yahoo ข้าม / FRED DJIA: curl: (22) The requested URL returned error: 403 / curl: (22) The requested URL returned error: 403 / HTTP Error 403: Forbidden",
+  "^N225: Yahoo ข้าม / FRED NIKKEI225: curl: (22) The requested URL returned error: 403 / curl: (22) The requested URL returned error: 403 / HTTP Error 403: Forbidden",
+  "BTC-USD: Yahoo ข้าม / FRED CBBTCUSD: curl: (22) The requested URL returned error: 403 / curl: (22) The requested URL returned error: 403 / HTTP Error 403: Forbidden",
+  "CL=F: Yahoo ข้าม / FRED DCOILWTICO: ข้ามเพราะเกินเวลารวมที่ตั้งไว้ (150s)",
+  "THB=X: Yahoo ข้าม / FRED DEXTHUS: ข้ามเพราะเกินเวลารวมที่ตั้งไว้ (150s)",
+  "^TNX: Yahoo ข้าม / FRED DGS10: ข้ามเพราะเกินเวลารวมที่ตั้งไว้ (150s)",
+  "^VIX: Yahoo ข้าม / FRED VIXCLS: ข้ามเพราะเกินเวลารวมที่ตั้งไว้ (150s)",
+  "FRED T10Y2Y: ข้ามเพราะเกินเวลารวมที่ตั้งไว้ (150s)",
+  "FRED BAMLH0A0HYM2: ข้ามเพราะเกินเวลารวมที่ตั้งไว้ (150s)",
+  "FRED SAHMREALTIME: ข้ามเพราะเกินเวลารวมที่ตั้งไว้ (150s)",
+  "FRED DGS2: ข้ามเพราะเกินเวลารวมที่ตั้งไว้ (150s)",
+  "ไม่มีตัวสำรองใน FRED (26 ตัว): ^SOX, ^RUT, ^SET.BK, ^KS11, GC=F, DX-Y.NYB, NVDA, AAPL, MSFT, GOOGL, AMZN, META, AVGO, TSLA, TSM, XLK, XLC, XLY, XLP, XLF, XLV, XLE, XLI, XLB, XLU, XLRE"
+ ],
+ "yahoo_blocked": true,
+ "risk": {
+  "overall": "🟢 ปกติ",
+  "signals": [
+   {
+    "name": "VIX",
+    "value": null,
+    "fmt": "%.1f",
+    "light": "⚪",
+    "rule": "🟡 >25 · 🔴 >35"
+   },
+   {
+    "name": "Nasdaq ห่างจากจุดสูงสุด 52 สัปดาห์",
+    "value": null,
+    "fmt": "%.1f%%",
+    "light": "⚪",
+    "rule": "🟡 ≤−10% · 🔴 ≤−20%"
+   },
+   {
+    "name": "ส่วนต่าง 10Y−2Y",
+    "value": null,
+    "fmt": "",
+    "light": "⚪",
+    "rule": "ไม่มีข้อมูล"
+   },
+   {
+    "name": "High-yield credit spread",
+    "value": null,
+    "fmt": "%.2f%%",
+    "light": "⚪",
+    "rule": "🟡 ≥4% · 🔴 ≥5%",
+    "asof": null
+   },
+   {
+    "name": "Sahm Rule (รายเดือน)",
+    "value": null,
+    "fmt": "%.2f",
+    "light": "⚪",
+    "rule": "🟡 ≥0.3 · 🔴 ≥0.5 (= เริ่มถดถอย)",
+    "asof": null
+   }
+  ],
+  "changed": [],
+  "prev_date": "2026-12-19 08:39"
+ },
+ "sectors_ranked": [],
+ "unusual_moves": []
+}
